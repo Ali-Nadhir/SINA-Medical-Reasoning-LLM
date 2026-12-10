@@ -7,10 +7,11 @@ pipeline_tag: text-generation
 base_model: Nanbeige/Nanbeige4.2-3B
 tags:
 - medical
+- medical-reasoning
 - reasoning
-- multiple-choice
-- lora
-- nanbeige
+- chain-of-thought
+- looped-transformer
+- sft
 - text-generation
 library_name: transformers
 datasets:
