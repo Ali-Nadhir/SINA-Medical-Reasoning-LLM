@@ -1,0 +1,536 @@
+{
+  "model": "base",
+  "path": "/sina/nanbeige42-medical-r1/base",
+  "protocol": "0-shot, empty think block (enable_thinking=False), greedy, letter answer",
+  "batch_size": 24,
+  "max_new_tokens": 64,
+  "load_seconds": 18.7,
+  "datasets": {
+    "medqa": {
+      "n": 1273,
+      "correct": 723,
+      "invalid": 0,
+      "accuracy": 0.5679,
+      "ci95": [
+        0.5406,
+        0.5949
+      ],
+      "answered_accuracy": 0.5679,
+      "truncated": 1,
+      "seconds": 23.0,
+      "invalid_examples": [],
+      "groups": {
+        "step1": {
+          "n": 679,
+          "correct": 380,
+          "accuracy": 0.5596
+        },
+        "step2&3": {
+          "n": 594,
+          "correct": 343,
+          "accuracy": 0.5774
+        }
+      },
+      "macro_accuracy": 0.5685
+    },
+    "medmcqa": {
+      "n": 4183,
+      "correct": 2061,
+      "invalid": 9,
+      "accuracy": 0.4927,
+      "ci95": [
+        0.4776,
+        0.5079
+      ],
+      "answered_accuracy": 0.4938,
+      "truncated": 21,
+      "seconds": 72.2,
+      "invalid_examples": [
+        "I cannot provide a diagnosis from an ECG because **the ECG image or description was not included in your prompt**. \n\nTo answer this multiple-choice question acc",
+        "Based on the **Transplantation of Human Organs Act (THOA)** in India, the declaration of **brainstem death** is strictly regulated and requires specific qualifi",
+        "To determine the accurate sample size for this study, we use the sample size formula for estimating a proportion (prevalence) in a population.\n\n**Given Paramete",
+        "None of the provided options correctly define the Ponderal index.\n\n**Explanation:**\nThe **Ponderal Index** is a measure of a child's nutritional status and is c",
+        "Based on standard medical regulatory frameworks (such as the U.S. Controlled Substances Act and similar international classifications), drugs that must be sold "
+      ],
+      "groups": {
+        "Physiology": {
+          "n": 171,
+          "correct": 103,
+          "accuracy": 0.6023
+        },
+        "Medicine": {
+          "n": 295,
+          "correct": 163,
+          "accuracy": 0.5525
+        },
+        "Biochemistry": {
+          "n": 171,
+          "correct": 109,
+          "accuracy": 0.6374
+        },
+        "Ophthalmology": {
+          "n": 58,
+          "correct": 26,
+          "accuracy": 0.4483
+        },
+        "Anatomy": {
+          "n": 234,
+          "correct": 112,
+          "accuracy": 0.4786
+        },
+        "Pediatrics": {
+          "n": 234,
+          "correct": 125,
+          "accuracy": 0.5342
+        },
+        "Pathology": {
+          "n": 337,
+          "correct": 197,
+          "accuracy": 0.5846
+        },
+        "Dental": {
+          "n": 1318,
+          "correct": 552,
+          "accuracy": 0.4188
+        },
+        "Microbiology": {
+          "n": 122,
+          "correct": 57,
+          "accuracy": 0.4672
+        },
+        "Anaesthesia": {
+          "n": 34,
+          "correct": 12,
+          "accuracy": 0.3529
+        },
+        "Radiology": {
+          "n": 69,
+          "correct": 34,
+          "accuracy": 0.4928
+        },
+        "Gynaecology & Obstetrics": {
+          "n": 224,
+          "correct": 112,
+          "accuracy": 0.5
+        },
+        "Pharmacology": {
+          "n": 243,
+          "correct": 137,
+          "accuracy": 0.5638
+        },
+        "Social & Preventive Medicine": {
+          "n": 129,
+          "correct": 66,
+          "accuracy": 0.5116
+        },
+        "ENT": {
+          "n": 53,
+          "correct": 21,
+          "accuracy": 0.3962
+        },
+        "Surgery": {
+          "n": 369,
+          "correct": 181,
+          "accuracy": 0.4905
+        },
+        "Forensic Medicine": {
+          "n": 67,
+          "correct": 28,
+          "accuracy": 0.4179
+        },
+        "Psychiatry": {
+          "n": 16,
+          "correct": 6,
+          "accuracy": 0.375
+        },
+        "Skin": {
+          "n": 17,
+          "correct": 10,
+          "accuracy": 0.5882
+        },
+        "Orthopaedics": {
+          "n": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        },
+        "Unknown": {
+          "n": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        }
+      },
+      "macro_accuracy": 0.4935
+    },
+    "pubmedqa": {
+      "n": 1000,
+      "correct": 746,
+      "invalid": 0,
+      "accuracy": 0.746,
+      "ci95": [
+        0.7181,
+        0.772
+      ],
+      "answered_accuracy": 0.746,
+      "truncated": 0,
+      "seconds": 22.5,
+      "invalid_examples": [],
+      "groups": {
+        "labeled": {
+          "n": 1000,
+          "correct": 746,
+          "accuracy": 0.746
+        }
+      },
+      "macro_accuracy": 0.746
+    },
+    "mmlu": {
+      "n": 14042,
+      "correct": 10265,
+      "invalid": 25,
+      "accuracy": 0.731,
+      "ci95": [
+        0.7236,
+        0.7383
+      ],
+      "answered_accuracy": 0.7323,
+      "truncated": 50,
+      "seconds": 242.6,
+      "invalid_examples": [
+        "To find the chemical shift of trifluoroacetic acid, we use the relationship between Larmor frequency and chemical shift.\n\nThe Larmor frequency ($\\nu$) of a nucl",
+        "To determine the time required for the polarization \\( p \\) to reach a value equal to twice the thermal equilibrium polarization \\( p_{eq} \\), we use the given ",
+        "To determine which compound has a 1H resonance approximately 1.55 kHz away from TMS on a 12.0 T magnet, we need to consider the magnetic field strength and the ",
+        "To identify the unknown nuclide, we use the relationship between the magnetic moment ($\\mu_I$), the nuclear spin ($I$), and the nuclear g-factor ($g_I$):\n\n$$\\mu",
+        "To determine the maximum average instruction execution time, we need to calculate the total time required for one complete cycle of digitizing four analog signa"
+      ],
+      "groups": {
+        "abstract_algebra": {
+          "n": 100,
+          "correct": 52,
+          "accuracy": 0.52
+        },
+        "anatomy": {
+          "n": 135,
+          "correct": 95,
+          "accuracy": 0.7037
+        },
+        "astronomy": {
+          "n": 152,
+          "correct": 127,
+          "accuracy": 0.8355
+        },
+        "business_ethics": {
+          "n": 100,
+          "correct": 75,
+          "accuracy": 0.75
+        },
+        "clinical_knowledge": {
+          "n": 265,
+          "correct": 206,
+          "accuracy": 0.7774
+        },
+        "college_biology": {
+          "n": 144,
+          "correct": 122,
+          "accuracy": 0.8472
+        },
+        "college_chemistry": {
+          "n": 100,
+          "correct": 51,
+          "accuracy": 0.51
+        },
+        "college_computer_science": {
+          "n": 100,
+          "correct": 66,
+          "accuracy": 0.66
+        },
+        "college_mathematics": {
+          "n": 100,
+          "correct": 50,
+          "accuracy": 0.5
+        },
+        "college_medicine": {
+          "n": 173,
+          "correct": 130,
+          "accuracy": 0.7514
+        },
+        "college_physics": {
+          "n": 102,
+          "correct": 56,
+          "accuracy": 0.549
+        },
+        "computer_security": {
+          "n": 100,
+          "correct": 78,
+          "accuracy": 0.78
+        },
+        "conceptual_physics": {
+          "n": 235,
+          "correct": 182,
+          "accuracy": 0.7745
+        },
+        "econometrics": {
+          "n": 114,
+          "correct": 68,
+          "accuracy": 0.5965
+        },
+        "electrical_engineering": {
+          "n": 145,
+          "correct": 101,
+          "accuracy": 0.6966
+        },
+        "elementary_mathematics": {
+          "n": 378,
+          "correct": 258,
+          "accuracy": 0.6825
+        },
+        "formal_logic": {
+          "n": 126,
+          "correct": 77,
+          "accuracy": 0.6111
+        },
+        "global_facts": {
+          "n": 100,
+          "correct": 41,
+          "accuracy": 0.41
+        },
+        "high_school_biology": {
+          "n": 310,
+          "correct": 274,
+          "accuracy": 0.8839
+        },
+        "high_school_chemistry": {
+          "n": 203,
+          "correct": 143,
+          "accuracy": 0.7044
+        },
+        "high_school_computer_science": {
+          "n": 100,
+          "correct": 87,
+          "accuracy": 0.87
+        },
+        "high_school_european_history": {
+          "n": 165,
+          "correct": 139,
+          "accuracy": 0.8424
+        },
+        "high_school_geography": {
+          "n": 198,
+          "correct": 169,
+          "accuracy": 0.8535
+        },
+        "high_school_government_and_politics": {
+          "n": 193,
+          "correct": 175,
+          "accuracy": 0.9067
+        },
+        "high_school_macroeconomics": {
+          "n": 390,
+          "correct": 308,
+          "accuracy": 0.7897
+        },
+        "high_school_mathematics": {
+          "n": 270,
+          "correct": 127,
+          "accuracy": 0.4704
+        },
+        "high_school_microeconomics": {
+          "n": 238,
+          "correct": 211,
+          "accuracy": 0.8866
+        },
+        "high_school_physics": {
+          "n": 151,
+          "correct": 98,
+          "accuracy": 0.649
+        },
+        "high_school_psychology": {
+          "n": 545,
+          "correct": 480,
+          "accuracy": 0.8807
+        },
+        "high_school_statistics": {
+          "n": 216,
+          "correct": 147,
+          "accuracy": 0.6806
+        },
+        "high_school_us_history": {
+          "n": 204,
+          "correct": 177,
+          "accuracy": 0.8676
+        },
+        "high_school_world_history": {
+          "n": 237,
+          "correct": 207,
+          "accuracy": 0.8734
+        },
+        "human_aging": {
+          "n": 223,
+          "correct": 168,
+          "accuracy": 0.7534
+        },
+        "human_sexuality": {
+          "n": 131,
+          "correct": 97,
+          "accuracy": 0.7405
+        },
+        "international_law": {
+          "n": 121,
+          "correct": 101,
+          "accuracy": 0.8347
+        },
+        "jurisprudence": {
+          "n": 108,
+          "correct": 85,
+          "accuracy": 0.787
+        },
+        "logical_fallacies": {
+          "n": 163,
+          "correct": 137,
+          "accuracy": 0.8405
+        },
+        "machine_learning": {
+          "n": 112,
+          "correct": 67,
+          "accuracy": 0.5982
+        },
+        "management": {
+          "n": 103,
+          "correct": 83,
+          "accuracy": 0.8058
+        },
+        "marketing": {
+          "n": 234,
+          "correct": 212,
+          "accuracy": 0.906
+        },
+        "medical_genetics": {
+          "n": 100,
+          "correct": 81,
+          "accuracy": 0.81
+        },
+        "miscellaneous": {
+          "n": 783,
+          "correct": 645,
+          "accuracy": 0.8238
+        },
+        "moral_disputes": {
+          "n": 346,
+          "correct": 264,
+          "accuracy": 0.763
+        },
+        "moral_scenarios": {
+          "n": 895,
+          "correct": 521,
+          "accuracy": 0.5821
+        },
+        "nutrition": {
+          "n": 306,
+          "correct": 245,
+          "accuracy": 0.8007
+        },
+        "philosophy": {
+          "n": 311,
+          "correct": 240,
+          "accuracy": 0.7717
+        },
+        "prehistory": {
+          "n": 324,
+          "correct": 249,
+          "accuracy": 0.7685
+        },
+        "professional_accounting": {
+          "n": 282,
+          "correct": 166,
+          "accuracy": 0.5887
+        },
+        "professional_law": {
+          "n": 1534,
+          "correct": 890,
+          "accuracy": 0.5802
+        },
+        "professional_medicine": {
+          "n": 272,
+          "correct": 221,
+          "accuracy": 0.8125
+        },
+        "professional_psychology": {
+          "n": 612,
+          "correct": 459,
+          "accuracy": 0.75
+        },
+        "public_relations": {
+          "n": 110,
+          "correct": 78,
+          "accuracy": 0.7091
+        },
+        "security_studies": {
+          "n": 245,
+          "correct": 197,
+          "accuracy": 0.8041
+        },
+        "sociology": {
+          "n": 201,
+          "correct": 173,
+          "accuracy": 0.8607
+        },
+        "us_foreign_policy": {
+          "n": 100,
+          "correct": 91,
+          "accuracy": 0.91
+        },
+        "virology": {
+          "n": 166,
+          "correct": 85,
+          "accuracy": 0.512
+        },
+        "world_religions": {
+          "n": 171,
+          "correct": 133,
+          "accuracy": 0.7778
+        }
+      },
+      "macro_accuracy": 0.7369
+    },
+    "medxpertqa": {
+      "n": 2450,
+      "correct": 352,
+      "invalid": 14,
+      "accuracy": 0.1437,
+      "ci95": [
+        0.1303,
+        0.1581
+      ],
+      "answered_accuracy": 0.1445,
+      "truncated": 63,
+      "seconds": 169.3,
+      "invalid_examples": [
+        "To determine the likelihood that a phenotypically unaffected couple will have a child with red-green color blindness, we need to follow the principles of X-link",
+        "Based on the clinical presentation of chronic back pain, asymmetric hip movement, left shoulder elevation, and a posteriorly positioned left scapula, the patien",
+        "Based on the clinical presentation of a 45-year-old man with a right-sided foot drop following a knee injury, ecchymosis over the anterior aspect of the right l",
+        "Based on the developmental milestones described for the 30-month-old girl, we can evaluate her abilities and compare them to typical developmental expectations:",
+        "Based on current medical literature regarding adult spinal deformity surgery, the rate of major complications is generally reported to be in the range of **3-6%"
+      ],
+      "groups": {
+        "Basic Science": {
+          "n": 654,
+          "correct": 87,
+          "accuracy": 0.133
+        },
+        "Diagnosis": {
+          "n": 1050,
+          "correct": 132,
+          "accuracy": 0.1257
+        },
+        "Treatment": {
+          "n": 746,
+          "correct": 133,
+          "accuracy": 0.1783
+        }
+      },
+      "macro_accuracy": 0.1457
+    }
+  },
+  "total_seconds": 540.8,
+  "generation_seconds": 529.6,
+  "cost_estimate_usd": 0.59
+}
