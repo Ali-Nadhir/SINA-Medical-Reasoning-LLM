@@ -1,6 +1,6 @@
-gradio[oauth,mcp]==6.33.0
+gradio==5.49.1
+huggingface-hub==0.34.4
 transformers==4.45.1
 accelerate
 safetensors
 sentencepiece==0.2.0
-spaces
