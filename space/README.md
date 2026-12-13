@@ -18,8 +18,8 @@ suggested_hardware: zero-a10g
 Interactive demo of [SINA-2.0](https://huggingface.co/AliNadhir/SINA-Medical-Reasoning-LLM-V2),
 a 3B medical reasoning model built on a Looped Transformer.
 
-Enter a clinical question, optionally with answer options. The model produces a reasoning trace
-and then a final answer.
+Enter a clinical question, including any answer options in the same text. The model produces a
+reasoning trace and then a final answer.
 
 - 3B non-embedding parameters, 262K context
 - LoRA SFT on 22,000 distilled medical reasoning examples

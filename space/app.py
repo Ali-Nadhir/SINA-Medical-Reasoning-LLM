@@ -32,22 +32,17 @@ model = AutoModelForCausalLM.from_pretrained(
 
 EXAMPLE_QUESTION = (
     "A 3-year-old boy has fatigue and yellow skin for 3 days. "
-    "Which is the most likely diagnosis?"
+    "Which is the most likely diagnosis?\n\n"
+    "A. Hepatitis A\nB. Gilbert syndrome\nC. Choledochal cyst\nD. Wilson disease"
 )
-EXAMPLE_OPTIONS = "A. Hepatitis A\nB. Gilbert syndrome\nC. Choledochal cyst\nD. Wilson disease"
 
 
 @spaces.GPU(duration=120)
-def respond(question: str, options: str, max_new_tokens: int):
+def respond(question: str, max_new_tokens: int):
     try:
-        question = (question or "").strip()[:MAX_INPUT_CHARS]
-        if not question:
+        content = (question or "").strip()[:MAX_INPUT_CHARS]
+        if not content:
             return "", "Enter a clinical question first."
-
-        content = question
-        options = (options or "").strip()
-        if options:
-            content += "\n\nOptions:\n" + options
 
         prompt = tokenizer.apply_chat_template(
             [{"role": "user", "content": content}],
@@ -85,12 +80,8 @@ with gr.Blocks(title="SINA-2.0 — Medical Reasoning") as demo:
         "then an answer. Research demo; not medical advice."
     )
     question = gr.Textbox(
-        label="Clinical question", lines=4, value=EXAMPLE_QUESTION,
-        placeholder="Describe the case and ask your question.",
-    )
-    options = gr.Textbox(
-        label="Answer options (optional)", lines=4, value=EXAMPLE_OPTIONS,
-        placeholder="A. ...\nB. ...\nC. ...\nD. ...",
+        label="Clinical question", lines=8, value=EXAMPLE_QUESTION,
+        placeholder="Describe the case, include any answer options, and ask your question.",
     )
     max_new_tokens = gr.Slider(
         minimum=256, maximum=1536, value=1536, step=128,
@@ -99,7 +90,7 @@ with gr.Blocks(title="SINA-2.0 — Medical Reasoning") as demo:
     submit = gr.Button("Reason", variant="primary")
     reasoning = gr.Textbox(label="Reasoning trace", lines=12)
     answer = gr.Textbox(label="Answer", lines=4)
-    submit.click(respond, [question, options, max_new_tokens], [reasoning, answer])
+    submit.click(respond, [question, max_new_tokens], [reasoning, answer])
     gr.Markdown(
         "[Model card](https://huggingface.co/AliNadhir/SINA-Medical-Reasoning-LLM-V2) · "
         "[Code](https://github.com/Ali-Nadhir/SINA-Medical-Reasoning-LLM)"
