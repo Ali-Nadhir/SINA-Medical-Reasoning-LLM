@@ -37,7 +37,7 @@ EXAMPLE_QUESTION = (
 EXAMPLE_OPTIONS = "A. Hepatitis A\nB. Gilbert syndrome\nC. Choledochal cyst\nD. Wilson disease"
 
 
-@spaces.GPU(duration=120)
+@spaces.GPU(duration=300)
 def respond(question: str, options: str, max_new_tokens: int):
     try:
         question = (question or "").strip()[:MAX_INPUT_CHARS]
@@ -93,7 +93,7 @@ with gr.Blocks(title="SINA-2.0 — Medical Reasoning") as demo:
         placeholder="A. ...\nB. ...\nC. ...\nD. ...",
     )
     max_new_tokens = gr.Slider(
-        minimum=256, maximum=2048, value=1024, step=128,
+        minimum=256, maximum=3072, value=2048, step=128,
         label="Maximum generated tokens (reasoning included)",
     )
     submit = gr.Button("Reason", variant="primary")
