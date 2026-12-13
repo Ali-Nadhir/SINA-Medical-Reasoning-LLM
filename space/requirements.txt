@@ -1,0 +1,6 @@
+gradio>=5.0,<6
+transformers==4.45.1
+accelerate
+safetensors
+sentencepiece==0.2.0
+spaces
