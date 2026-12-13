@@ -37,39 +37,45 @@ EXAMPLE_QUESTION = (
 EXAMPLE_OPTIONS = "A. Hepatitis A\nB. Gilbert syndrome\nC. Choledochal cyst\nD. Wilson disease"
 
 
-@spaces.GPU(duration=180)
+@spaces.GPU(duration=120)
 def respond(question: str, options: str, max_new_tokens: int):
-    question = (question or "").strip()[:MAX_INPUT_CHARS]
-    if not question:
-        return "", "Enter a clinical question first."
+    try:
+        question = (question or "").strip()[:MAX_INPUT_CHARS]
+        if not question:
+            return "", "Enter a clinical question first."
 
-    content = question
-    options = (options or "").strip()
-    if options:
-        content += "\n\nOptions:\n" + options
+        content = question
+        options = (options or "").strip()
+        if options:
+            content += "\n\nOptions:\n" + options
 
-    prompt = tokenizer.apply_chat_template(
-        [{"role": "user", "content": content}],
-        tokenize=False,
-        add_generation_prompt=True,
-        enable_thinking=True,
-    )
-    inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
-
-    with torch.inference_mode():
-        output = model.generate(
-            **inputs,
-            max_new_tokens=int(max_new_tokens),
-            do_sample=False,
-            pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=tokenizer.eos_token_id,
+        prompt = tokenizer.apply_chat_template(
+            [{"role": "user", "content": content}],
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=True,
         )
+        inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
 
-    text = tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-    reasoning, separator, answer = text.rpartition("</think>")
-    if not separator:
-        return "", text.strip()
-    return reasoning.strip(), answer.strip()
+        with torch.inference_mode():
+            output = model.generate(
+                **inputs,
+                max_new_tokens=int(max_new_tokens),
+                do_sample=False,
+                pad_token_id=tokenizer.pad_token_id,
+                eos_token_id=tokenizer.eos_token_id,
+            )
+
+        text = tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        reasoning, separator, answer = text.rpartition("</think>")
+        if not separator:
+            return "", text.strip()
+        return reasoning.strip(), answer.strip()
+    except Exception as exc:  # surface the cause in the UI instead of a bare error
+        import traceback
+
+        detail = traceback.format_exc()[-1500:]
+        return "", f"{type(exc).__name__}: {exc}\n\n{detail}"
 
 
 with gr.Blocks(title="SINA-2.0 — Medical Reasoning") as demo:
